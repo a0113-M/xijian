@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>下载 · 汐笺</title>
-<meta name="description" content="下载汐笺安卓版 APK：最新版本、安装步骤、SHA-256 校验值与安装常见问题。">
+<meta name="description" content="下载汐笺安卓版：最新版本、安装步骤与安装常见问题。">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -51,26 +51,33 @@
           <div class="meta-item"><span>应用包名</span><b>com.wuyu.xijian</b></div>
           <div class="meta-item"><span>更新方式</span><b>应用内检查更新 / 手动安装</b></div>
         </div>
-        <div class="hash-box">
-          <b>SHA-256 校验值（下载后可核对）</b>
-          <span data-cfg="sha256">1bde8f6ed9de83ba6b4e98aea28e8d508f848cd6ff08f35f3c89402a9c9e69ab</span>
-        </div>
         <div class="download-actions">
-          <a class="btn btn-primary btn-lg" href="#" data-download-link>下载 APK（v<span data-cfg="version">1.0.10</span>）</a>
+          <a class="btn btn-primary btn-lg" href="#" data-download-link>下载安装包（v<span data-cfg="version">1.0.10</span>）</a>
           <a class="btn btn-ghost btn-lg" href="changelog.html">更新日志</a>
         </div>
         <p class="note">
           <span class="note-warn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2L21 19.5H3z"/><path d="M12 10v4.2M12 17.1h.01"/></svg>小提示</span>
           如果点击后浏览器把文件保存成了 <code>.bin</code> 后缀：请到「文件管理 → 下载」找到该文件，把后缀重命名为 <code>.apk</code> 后再点开安装（部分浏览器会直接识别为安装包，无需改名）。
-          安装包来自阿里云 OSS，下载完成后建议核对上方 SHA-256。
+          安装包来自阿里云 OSS，下载完成后直接点开安装即可。
         </p>
+
+        <details class="hash-details">
+          <summary>高级校验：查看安装包指纹（可选）</summary>
+          <div class="hash-details-body">
+            <div class="hash-box">
+              <b>SHA-256 指纹（下载后可用于比对）</b>
+              <span data-cfg="sha256">1bde8f6ed9de83ba6b4e98aea28e8d508f848cd6ff08f35f3c89402a9c9e69ab</span>
+            </div>
+            <p class="note" style="margin-top: 8px;">普通用户不需要手动核对，App 里的应用内更新会自动校验安装包。这串字符是文件的「数字指纹」：如果下载不完整或被篡改，指纹就会不一致。电脑上可在命令行执行 <code>certutil -hashfile 文件名 SHA256</code>，手机上可用带校验功能的文件管理器查看，结果与上方一致即表示文件完整。</p>
+          </div>
+        </details>
       </div>
 
       <div>
         <div class="info-card reveal" id="install">
           <h3>安装步骤</h3>
           <ul class="steps">
-            <li><b>1</b><span>点击「下载 APK」，等待安装包下载完成。</span></li>
+            <li><b>1</b><span>点击「下载安装包」，等待下载完成。</span></li>
             <li><b>2</b><span>在通知栏或「文件管理 → 下载」里点开安装包（若为 .bin 后缀，先重命名为 .apk）。</span></li>
             <li><b>3</b><span>首次安装时系统会提示「允许安装未知应用」，为浏览器或文件管理开启该权限后返回继续安装。</span></li>
             <li><b>4</b><span>安装完成后打开汐笺，先添加梦角、准备 TA 的专属字卡，再跟着气泡新手指引慢慢熟悉每一项功能。</span></li>
