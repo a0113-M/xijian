@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>更新日志 · 汐笺</title>
+<meta name="description" content="汐笺版本更新日志：从 1.0.0 到 1.0.10 的所有更新内容。">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="汐笺图标"><span>汐笺<small>XIJIAN</small></span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="打开菜单"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">首页</a>
+      <a href="features.html">功能介绍</a>
+      <a href="download.html">下载</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="faq.html">常见问题</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="download.html">立即下载</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">首页 / 更新日志</div>
+    <h1>更新日志</h1>
+    <p>汐笺一直在慢慢长大。下面是每个版本的主要更新内容。</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 34px;">
+  <div class="container" style="max-width: 860px;">
+    <div class="timeline">
+
+      <div class="release latest reveal">
+        <div class="release-card">
+          <div class="release-head">
+            <h3>汐笺 1.0.10</h3>
+            <span class="badge-new">最新</span>
+            <span class="release-date">2026-12-27</span>
+          </div>
+          <ul>
+            <li>优化应用内更新：防止旧弹窗重复安装同一版本，检查更新超时延长并优化网络错误提示</li>
+            <li>通过系统安装会话安装成功后自动清理缓存的安装包</li>
+            <li>配合 1.0.9 的新安装方式，验证应用内更新流程</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="release reveal">
+        <div class="release-card">
+          <div class="release-head">
+            <h3>汐笺 1.0.9</h3>
+            <span class="release-date">2026-12-27</span>
+          </div>
+          <ul>
+            <li>重写应用内更新安装方式：改用系统 PackageInstaller 会话安装，不再通过文件共享传递安装包，修复部分机型应用内更新失败、只能去下载目录手动安装的问题</li>
+            <li>安装成功、取消或失败都会给出提示；仍会另存一份到「下载/XijianUpdate」作为备用</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="release reveal">
+        <div class="release-card">
+          <div class="release-head">
+            <h3>汐笺 1.0.8</h3>
+            <span class="release-date">2026-12-27</span>
+          </div>
+          <ul>
+            <li>数据备份与聊天记录的导出 / 导入统一到「Download/汐笺」文件夹</li>
+            <li>导入时直接从该文件夹列出文件选择，不再每次跳转系统文件管理器的不同位置；仍保留「其他位置…」入口</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="release reveal">
+        <div class="release-card">
+          <div class="release-head">
+            <h3>汐笺 1.0.7</h3>
+            <span class="release-date">2026-12-27</span>
+          </div>
+          <ul>
+            <li>新手指引更细致：每个功能 3~6 步气泡指引，覆盖更多按键和操作说明</li>
+            <li>指引指向的按键不在当前屏幕时，自动改为屏幕中间的文字气泡提示</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="release reveal">
+        <div class="release-card">
+          <div class="release-head">
+            <h3>汐笺 1.0.6</h3>
+            <span class="release-date">2026-12-27</span>
+          </div>
+          <ul>
+            <li>聊天界面顶部字卡：对应分类没有内容时不显示该项（天气 / 心情状态 / 对方状态 / 时间 / 空闲状态），全部为空时整行隐藏</li>
+            <li>包含 1.0.5 的全部优化</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="release reveal">
+        <div class="release-card">
+          <div class="release-head">
+            <h3>汐笺 1.0.5</h3>
+            <span class="release-date">2026-12-27</span>
+          </div>
+          <ul>
+            <li>应用内更新：开启「允许安装未知应用」后返回 App 会自动继续下载并拉起安装</li>
+            <li>设置 → 运行设置：状态更新概率、检查间隔改为点击「保存运行设置」后生效，避免误触</li>
+            <li>设置新增「重置新手指引」入口</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="release reveal">
+        <div class="release-card">
+          <div class="release-head">
+            <h3>汐笺 1.0.4</h3>
+            <span class="release-date">2026-12-27</span>
+          </div>
+          <ul>
+            <li>修复部分机型应用内更新提示「安装包已损坏」的问题：安装时显式授予系统安装器读取权限</li>
+            <li>应用内更新下载完成后会另存一份到「下载/XijianUpdate」，安装失败时可到文件管理手动安装</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="release reveal">
+        <div class="release-card">
+          <div class="release-head">
+            <h3>汐笺 1.0.3</h3>
+            <span class="release-date">2026-12-27</span>
+          </div>
+          <ul>
+            <li>新手指引升级为按键气泡指引：首次进入各功能时高亮对应按钮并弹出气泡说明，可逐步查看或跳过</li>
+            <li>「设置 → 使用帮助 → 重置新手指引」可重新查看</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="release reveal">
+        <div class="release-card">
+          <div class="release-head">
+            <h3>汐笺 1.0.2</h3>
+            <span class="release-date">2026-12-27</span>
+          </div>
+          <ul>
+            <li>全新天空蓝图标与默认主题：天空蓝排装扮第一位，柔雾紫改为纯色，默认聊天气泡改为微信</li>
+            <li>新手指引改为按功能分别显示</li>
+            <li>字卡库保留空分类：聊天界面顶部字卡与通用字卡（文字 / emoji / 数字 / 颜文字 / 拍一拍）</li>
+            <li>清空初始示例数据（保留互动、商店商品、默认账本）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="release reveal">
+        <div class="release-card">
+          <div class="release-head">
+            <h3>汐笺 1.0.1</h3>
+            <span class="release-date">2026-12-27</span>
+          </div>
+          <ul>
+            <li>全新应用图标：奶油色信笺 + 粉色火漆心形 + 月牙与潮汐</li>
+            <li>首次打开新增新手指引</li>
+            <li>清空初始示例数据：示例联系人 / 聊天 / 朋友圈 / 信件与默认字卡改为空白开始</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="release reveal">
+        <div class="release-card">
+          <div class="release-head">
+            <h3>汐笺 1.0.0</h3>
+            <span class="release-date">2026-12-27</span>
+          </div>
+          <ul>
+            <li>全新品牌「汐笺」上线，新包名 com.wuyu.xijian，与旧版雾屿可同时安装</li>
+            <li>新增账号登录 / 注册、会员与积分体系、充值码兑换</li>
+            <li>AI 解读与占卜聊天改为服务端中转，按场景扣除积分</li>
+            <li>应用内检查更新、SHA-256 校验、覆盖安装</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/icon.png" alt=""><span>汐笺</span></a>
+        <p>把想说的话，慢慢折进一封潮汐送来的信。汐笺是一款为梦女准备的跨次元陪伴、记录与占卜 App，所有本地内容只保存在你的手机上。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="features.html">功能介绍</a></li>
+          <li><a href="download.html">下载安装</a></li>
+          <li><a href="changelog.html">更新日志</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助</h4>
+        <ul>
+          <li><a href="faq.html">常见问题</a></li>
+          <li><a href="download.html#install">安装说明</a></li>
+          <li><a href="privacy.html">隐私政策</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <ul>
+          <li><a href="privacy.html">数据与隐私</a></li>
+          <li><a href="faq.html#contact">联系与反馈</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 汐笺 · Xijian · 保留所有权利</span>
+      <span>下载与更新服务由阿里云提供</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>常见问题 · 汐笺</title>
+<meta name="description" content="汐笺常见问题：下载安装、应用内更新、字卡、AI 解读积分、充值码兑换、主题装扮、数据备份与迁移。">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="汐笺图标"><span>汐笺<small>XIJIAN</small></span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="打开菜单"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">首页</a>
+      <a href="features.html">功能介绍</a>
+      <a href="download.html">下载</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="faq.html">常见问题</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="download.html">立即下载</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">首页 / 常见问题</div>
+    <h1>常见问题</h1>
+    <p>关于下载安装、应用内更新、字卡聊天、积分与数据备份的常见疑问都在这里。</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 34px;">
+  <div class="container">
+    <div class="faq-list">
+
+      <details class="faq-item reveal" open>
+        <summary>汐笺是什么？需要付费吗？</summary>
+        <div class="faq-body">汐笺是一款为梦女准备的跨次元陪伴、记录与占卜 App：可以和梦角用字卡聊天、一起听歌看书看电影、写日记写信、记录相识与纪念日、记待办与账目、抽塔罗牌，还能用 AI 解读牌面与聊天。下载安装免费；AI 解读、占卜聊天等云端功能使用积分，新用户注册赠送 52 积分。</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>支持哪些手机？</summary>
+        <div class="faq-body">目前仅提供安卓版，系统要求 <strong>Android 8.0（API 26）及以上</strong>，安装包约 35 MB。旧版 WebView 应用「雾屿」（包名 com.wuyu.azika）与汐笺（包名 com.wuyu.xijian）是两个独立应用，可以在同一台手机上同时安装。</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>怎么下载安装？浏览器保存成 .bin 文件怎么办？</summary>
+        <div class="faq-body">在「下载」页面点「下载 APK」。如果浏览器把文件保存成了 <code>.bin</code> 后缀，请打开「文件管理 → 下载」找到该文件，把后缀改成 <code>.apk</code> 后再点开安装；也可以把安装包传到手机后直接点开安装。首次安装时系统会提示「允许安装未知应用」，为对应的浏览器或文件管理开启权限后返回继续即可。</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>应用内更新是怎么工作的？</summary>
+        <div class="faq-body">打开 App 时以及「设置 → 软件更新 → 检查更新」会请求更新清单；有新版本时弹出更新内容，点「立即更新」后 App 在应用内下载安装包并校验 SHA-256 与包名，随后调用系统安装确认界面覆盖安装，原有数据会保留。下载完成后还会另存一份到「下载/XijianUpdate」，如果系统安装页没有正常弹出，可以到文件管理里手动点这份 APK 安装。从 1.0.9 起改用系统 PackageInstaller 会话安装，更新更稳定。</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>可以添加多个梦角吗？怎样让 TA 说话更像本尊？</summary>
+        <div class="faq-body">可以。聊天列表支持添加多位联系人（字卡聊天 / 占卜聊天），也可以创建群聊，每位联系人有自己的字卡库、聊天记录与回复设置。想让 TA 说话更像本尊：在「字卡」里按口吻整理 TA 的口头禅、称呼和常用回应，再在聊天设置里调整回复速度、已读不回、主动发消息等概率；占卜聊天还可以为对方填写人设资料与关系基调，AI 解读时会参考这些信息。</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>为什么聊天界面顶部有时不显示天气、时间、状态？</summary>
+        <div class="faq-body">聊天界面顶部显示的是「字卡 → 聊天界面顶部字卡」里的内容：天气、对方状态、空闲状态、心情状态和时间。对应的分类里有字卡时才会显示；如果某个分类是空的，这一项就不显示，全部为空时整行隐藏。往对应分类里添加字卡后就会重新显示。</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>字卡库为什么是空的？联系人为什么不回复？</summary>
+        <div class="faq-body">为了保证新用户从干净的状态开始，汐笺不会预置示例联系人、示例聊天和默认字卡内容，只在「字卡」里保留空的大分类（文字 / emoji / 数字 / 颜文字 / 拍一拍 / 顶部五种状态字卡 / 想法情绪字卡）。进入对应分类添加或批量粘贴字卡即可；没有字卡时联系人会提示你先去添加。添加联系人、设置回复速度、已读不回、主动发消息都在「聊天设置」里。</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>AI 解读怎么收费？积分怎么获得？</summary>
+        <div class="faq-body">占卜牌面解读、追问补牌、每日运势、聊天记录解读等每次消耗 2 积分（会员 1 积分），占卜聊天每轮 1 积分；请求失败会自动退回。注册新用户赠送 52 积分；在「会员与积分」购买积分包或开通会员可获得积分，会员还享充值加赠；付款后找管理员获取一次性充值码，在 App 内「兑换充值码」即可到账。</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>积分、会员和账号保存在哪里？换手机能找回吗？</summary>
+        <div class="faq-body">账号（手机号 + 密码）、积分与会员信息保存在云端服务器（阿里云函数计算 + 云数据库），换手机登录同一个手机号即可找回。聊天记录、日记、信件、图片等本地内容只保存在当前手机上，不会自动上云，需要通过「数据 → 备份与恢复」导出备份后手动迁移。</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>怎么备份数据？换手机怎么迁移？</summary>
+        <div class="faq-body">进入「侧边栏 → 数据 → 备份与恢复」，点「导出备份」会把完整备份保存到「内部存储/Download/汐笺」（文件名类似 <code>汐笺备份_20261227_153000.zip</code>）。在新手机安装汐笺后，把备份文件放到同样的位置，点「导入备份」会直接列出该文件夹里的备份，选择并确认即可恢复；导入会覆盖当前全部数据，建议先导出一份备份。</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>怎么更换主题、字体和聊天气泡？</summary>
+        <div class="faq-body">进入「侧边栏 → 装扮」：主题配色默认是天空蓝，另有柔雾紫（纯色）、樱花粉、薄荷绿、暖阳橘和自定义调色；字体风格提供 5 种内置字体点击即用，也可以粘贴 TTF / OTF 字体链接；聊天气泡默认是微信气泡，可切换圆润 / 方角 / 小兔，并支持自定义颜色与圆角。</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>新手指引不小心关掉了，还能再看吗？</summary>
+        <div class="faq-body">可以。进入「设置 → 使用帮助 → 重置新手指引」，重置后再进入各功能时就会重新弹出对应的按键气泡指引。</div>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>录音、通知、相册等权限是做什么用的？</summary>
+        <div class="faq-body">麦克风用于聊天里的语音消息与通话语音输入；通知用于联系人消息、来信、待办提醒；相册仅在你主动选择头像、聊天图片、日记配图、表情包或导出图片时访问；「安装未知应用」用于应用内更新安装新版本。所有本地内容只保存在这台手机上。</div>
+      </details>
+
+      <div class="info-card reveal" id="contact" style="margin-top: 16px;">
+        <h3>联系与反馈</h3>
+        <p class="note" style="margin-top: 0;">
+          遇到 Bug、安装问题，或者想对功能提建议，欢迎通过以下方式联系：
+        </p>
+        <ul class="check-list" style="margin-top: 10px;">
+          <li>邮箱：<strong><a href="mailto:1992363348@qq.com">1992363348@qq.com</a></strong></li>
+          <li>或在应用内「会员与积分 / 管理员」提供的联系方式反馈</li>
+          <li>反馈时请尽量附上手机型号、系统版本、App 版本号（设置页可见）和问题截图</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/icon.png" alt=""><span>汐笺</span></a>
+        <p>把想说的话，慢慢折进一封潮汐送来的信。汐笺是一款为梦女准备的跨次元陪伴、记录与占卜 App，所有本地内容只保存在你的手机上。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="features.html">功能介绍</a></li>
+          <li><a href="download.html">下载安装</a></li>
+          <li><a href="changelog.html">更新日志</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助</h4>
+        <ul>
+          <li><a href="faq.html">常见问题</a></li>
+          <li><a href="download.html#install">安装说明</a></li>
+          <li><a href="privacy.html">隐私政策</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <ul>
+          <li><a href="privacy.html">数据与隐私</a></li>
+          <li><a href="faq.html#contact">联系与反馈</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 汐笺 · Xijian · 保留所有权利</span>
+      <span>下载与更新服务由阿里云提供</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
