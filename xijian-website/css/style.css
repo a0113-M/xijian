@@ -605,7 +605,7 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
 .note-warn { display: inline-flex; align-items: center; gap: 6px; color: #b06a2c; font-weight: 600; }
 .note-warn .ic { width: 15px; height: 15px; }
 
-/* 写给梦女的一封信 */
+/* 写给你的一封信 */
 .letter-card {
   max-width: 780px;
   margin: 0 auto;

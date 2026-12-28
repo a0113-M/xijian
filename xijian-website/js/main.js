@@ -52,4 +52,49 @@
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = String(new Date().getFullYear());
   });
+
+  // 匿名访问统计：页面访问 / 点击下载（只上报浏览器随机生成的匿名编号，不含手机号等个人信息）
+  var XJ_API_BASE = "https://azika-api-wqadhilsqu.cn-hangzhou.fcapp.run";
+  function xjVisitorId() {
+    try {
+      var key = "xj_visitor_id";
+      var id = localStorage.getItem(key);
+      if (!id || !/^[a-zA-Z0-9_-]{8,64}$/.test(id)) {
+        id = "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem(key, id);
+      }
+      return id;
+    } catch (e) {
+      return "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    }
+  }
+  function xjTrack(event) {
+    try {
+      var body = JSON.stringify({ event: event, visitor: xjVisitorId(), page: path || "index.html" });
+      var url = XJ_API_BASE + "/api/stats/track";
+      if (navigator.sendBeacon) {
+        try {
+          var blob = new Blob([body], { type: "text/plain;charset=UTF-8" });
+          if (navigator.sendBeacon(url, blob)) return;
+        } catch (e1) {}
+      }
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: body,
+        mode: "cors",
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  if (location.protocol === "http:" || location.protocol === "https:") {
+    xjTrack("page");
+    document.addEventListener("click", function (e) {
+      var target = e.target;
+      var link = target && target.closest
+        ? target.closest("[data-download-link], a[href$='.bin'], a[href*='/update/']")
+        : null;
+      if (link) xjTrack("download");
+    }, true);
+  }
 })();

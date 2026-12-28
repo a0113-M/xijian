@@ -167,6 +167,20 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
 
+/* ---------- 网站数据 ---------- */
+.site-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+@media (max-width: 560px) { .site-grid { grid-template-columns: 1fr; } }
+.site-box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.site-box .k { font-size: 12px; color: var(--muted); }
+.site-box .v { font-size: 28px; font-weight: 700; color: var(--purple-deep); margin-top: 4px; line-height: 1.1; }
+.site-box .v small { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 3px; }
+.site-box .sub { font-size: 11.5px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+.site-day { display: grid; grid-template-columns: 52px 1fr 1fr; gap: 8px; align-items: center; padding: 9px 2px; border-bottom: 1px dashed var(--line); font-size: 12px; }
+.site-day:last-child { border-bottom: 0; }
+.site-day .d { color: var(--muted); font-weight: 600; }
+.site-day b { color: var(--text); }
+.site-day span { color: var(--muted); }
+
 /* ---------- 用户 ---------- */
 .search-bar { display: flex; gap: 8px; margin-bottom: 10px; }
 .user {
@@ -368,7 +382,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
 <!-- 主界面 -->
 <div id="appView" class="hidden">
   <header class="top">
-    <div class="title">汐笺 · 管理后台<small>账号 · 积分 · 充值订单 · 充值码 · 应用更新</small></div>
+    <div class="title">汐笺 · 管理后台<small>账号 · 积分 · 充值订单 · 充值码 · 应用更新 · 网站数据</small></div>
     <button class="btn small" id="refreshBtn">刷新</button>
     <button class="btn small" id="logoutBtn">退出</button>
   </header>
@@ -383,6 +397,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
       <button class="tab" data-tab="update">应用更新</button>
       <button class="tab" data-tab="ailogs">AI 记录</button>
       <button class="tab" data-tab="coderecords">充值码记录</button>
+      <button class="tab" data-tab="site">网站数据</button>
     </nav>
 
     <!-- 用户 -->
@@ -519,6 +534,22 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
         <div id="codeRecordList"></div>
       </div>
     </section>
+
+    <!-- 网站数据 -->
+    <section id="tab-site" class="tab-panel hidden">
+      <div class="card">
+        <div class="row" style="margin-bottom:6px">
+          <h3 class="grow" style="margin:0">网站访问与下载</h3>
+          <button class="btn ghost small" id="siteReload">刷新</button>
+        </div>
+        <p class="hint">统计官网页面访问与「下载」按钮点击：按浏览器里随机生成的匿名编号去重（同一个人多次访问只算 1 人），同一访客 30 秒内重复触发只算 1 次。需要先把新版官网（含 js/main.js 统计脚本）上传到 GitHub Pages 后才会开始记录。</p>
+        <div class="site-grid" id="siteSummary"><div class="empty">正在加载…</div></div>
+      </div>
+      <div class="card">
+        <h3>最近 7 天</h3>
+        <div id="siteDays"><div class="empty">正在加载…</div></div>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -542,6 +573,8 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
     codes: [],
     orders: [],
     pushConfigured: false,
+    site: null,
+    siteError: '',
     generated: [],
     lastCode: null,
     tab: 'users'
@@ -676,7 +709,10 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
       api('/api/admin/update'),
       api('/api/admin/ai-logs'),
       api('/api/admin/codes'),
-      api('/api/admin/orders')
+      api('/api/admin/orders'),
+      api('/api/admin/site-stats').catch(function (e) {
+        return { __error: (e && e.message) || '加载失败' };
+      })
     ]);
     state.users = results[0].users || [];
     state.stats = results[0].stats || {};
@@ -686,6 +722,8 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
     state.codes = results[4].codes || [];
     state.orders = results[5].orders || [];
     state.pushConfigured = !!results[5].pushConfigured;
+    state.site = results[6] && !results[6].__error ? results[6] : null;
+    state.siteError = results[6] && results[6].__error ? results[6].__error : '';
     if (!state.meta.manifestUrl) state.meta.manifestUrl = results[2].manifestUrl || '';
     renderAll();
   }
@@ -713,6 +751,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
     renderUpdate();
     renderAiLogs();
     renderCodeRecords();
+    renderSite();
   }
 
   /* ---------------- 统计 ---------------- */
@@ -721,6 +760,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
     var pendingOrders = (state.orders || []).filter(function (o) {
       return o.status === 'submitted' || o.status === 'pending';
     }).length;
+    var site = state.site;
     var items = [
       ['注册用户', s.users || 0, '人'],
       ['待处理订单', pendingOrders, '单'],
@@ -728,7 +768,9 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
       ['有效会员', s.members || 0, '人'],
       ['今日新增', s.newToday || 0, '人'],
       ['今日 AI 调用', s.aiCallsToday || 0, '次'],
-      ['今日消耗积分', s.aiCostToday || 0, '分']
+      ['今日消耗积分', s.aiCostToday || 0, '分'],
+      ['网页访问', site ? ((site.page && site.page.visitors) || 0) : '—', '人'],
+      ['下载点击', site ? ((site.download && site.download.visitors) || 0) : '—', '人']
     ];
     $('stats').innerHTML = items.map(function (it) {
       return '<div class="stat"><div class="k">' + esc(it[0]) + '</div><div class="v">' + esc(it[1]) + '<small>' + esc(it[2]) + '</small></div></div>';
@@ -1228,6 +1270,54 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
     }
   }
 
+  /* ---------------- 网站数据 ---------------- */
+  function renderSite() {
+    var box = $('siteSummary');
+    var daysBox = $('siteDays');
+    if (!box || !daysBox) return;
+    var site = state.site;
+    if (!site) {
+      var msg = state.siteError || '暂时没有数据';
+      if (state.siteError && /接口不存在|404/.test(state.siteError)) {
+        msg = '后台服务还没更新到支持网站统计的版本，请先把最新的 azika-api.zip 上传到阿里云 FC。';
+      }
+      box.innerHTML = '<div class="empty">' + esc(msg) + '</div>';
+      daysBox.innerHTML = '<div class="empty">暂无数据</div>';
+      return;
+    }
+    var p = site.page || {};
+    var d = site.download || {};
+    box.innerHTML =
+      '<div class="site-box"><div class="k">网页访问人数</div><div class="v">' + esc(p.visitors || 0) + '<small>人</small></div>' +
+      '<div class="sub">今日 ' + esc(p.todayVisitors || 0) + ' 人 · 共浏览 ' + esc(p.views || 0) + ' 次<br>今日浏览 ' + esc(p.todayViews || 0) + ' 次</div></div>' +
+      '<div class="site-box"><div class="k">下载点击人数</div><div class="v">' + esc(d.visitors || 0) + '<small>人</small></div>' +
+      '<div class="sub">今日 ' + esc(d.todayVisitors || 0) + ' 人 · 共点击 ' + esc(d.clicks || 0) + ' 次<br>今日点击 ' + esc(d.todayClicks || 0) + ' 次</div></div>';
+    var days = site.days || [];
+    daysBox.innerHTML = days.slice().reverse().map(function (day) {
+      return '<div class="site-day"><div class="d">' + esc(day.date) + '</div>' +
+        '<div><b>' + esc(day.pageVisitors || 0) + '</b> 人访问 · <span>' + esc(day.pageViews || 0) + ' 次浏览</span></div>' +
+        '<div><b>' + esc(day.downloadVisitors || 0) + '</b> 人下载 · <span>' + esc(day.downloadClicks || 0) + ' 次点击</span></div></div>';
+    }).join('') || '<div class="empty">暂无数据</div>';
+  }
+
+  async function reloadSite(showToast) {
+    try {
+      var res = await api('/api/admin/site-stats');
+      state.site = res;
+      state.siteError = '';
+      renderSite();
+      renderStats();
+      if (showToast) toast('网站数据已刷新');
+    } catch (e) {
+      if (e.status === 401 || e.status === 403) { logout(); return; }
+      state.site = null;
+      state.siteError = (e && e.message) || '加载失败';
+      renderSite();
+      renderStats();
+      if (showToast) toast(state.siteError);
+    }
+  }
+
   /* ---------------- Tab ---------------- */
   function switchTab(name) {
     state.tab = name;
@@ -1237,6 +1327,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
     document.querySelectorAll('.tab-panel').forEach(function (el) {
       el.classList.toggle('hidden', el.id !== 'tab-' + name);
     });
+    if (name === 'site') reloadSite(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -1284,6 +1375,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
   $('reloadUpdateBtn').addEventListener('click', reloadUpdate);
   $('aiLogsReload').addEventListener('click', reloadAiLogs);
   $('codesReload').addEventListener('click', reloadCodes);
+  $('siteReload').addEventListener('click', function () { reloadSite(true); });
 
   /* ---------------- 充值订单自动刷新 ---------------- */
   var lastSubmittedSeen = -1;
