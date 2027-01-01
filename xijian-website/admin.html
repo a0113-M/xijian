@@ -382,7 +382,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
 <!-- 主界面 -->
 <div id="appView" class="hidden">
   <header class="top">
-    <div class="title">汐笺 · 管理后台<small>账号 · 积分 · 充值订单 · 充值码 · 应用更新 · 网站数据</small></div>
+    <div class="title">汐笺 · 管理后台<small>账号 · 积分 · 充值订单 · 充值码 · 应用更新 · 意见反馈 · 网站数据</small></div>
     <button class="btn small" id="refreshBtn">刷新</button>
     <button class="btn small" id="logoutBtn">退出</button>
   </header>
@@ -396,6 +396,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
       <button class="tab" data-tab="grant">发放积分</button>
       <button class="tab" data-tab="update">应用更新</button>
       <button class="tab" data-tab="ailogs">AI 记录</button>
+      <button class="tab" data-tab="feedback">意见反馈</button>
       <button class="tab" data-tab="coderecords">充值码记录</button>
       <button class="tab" data-tab="site">网站数据</button>
     </nav>
@@ -523,6 +524,18 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
       </div>
     </section>
 
+    <!-- 意见反馈 -->
+    <section id="tab-feedback" class="tab-panel hidden">
+      <div class="card">
+        <div class="row" style="margin-bottom:6px">
+          <h3 class="grow" style="margin:0">意见反馈</h3>
+          <button class="btn ghost small" id="feedbackReload">刷新</button>
+        </div>
+        <p class="hint">用户在 App「设置 → 意见反馈」提交的问题和想法，显示最近 300 条（含分类、内容、联系方式、账号、版本与设备信息）。</p>
+        <div id="feedbackList"><div class="empty">正在加载…</div></div>
+      </div>
+    </section>
+
     <!-- 充值码记录 -->
     <section id="tab-coderecords" class="tab-panel hidden">
       <div class="card">
@@ -570,6 +583,8 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
     meta: { plans: [], packages: [], manifestUrl: '' },
     update: null,
     aiLogs: [],
+    feedback: [],
+    feedbackError: '',
     codes: [],
     orders: [],
     pushConfigured: false,
@@ -712,6 +727,9 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
       api('/api/admin/orders'),
       api('/api/admin/site-stats').catch(function (e) {
         return { __error: (e && e.message) || '加载失败' };
+      }),
+      api('/api/admin/feedback').catch(function (e) {
+        return { __error: (e && e.message) || '加载失败' };
       })
     ]);
     state.users = results[0].users || [];
@@ -724,6 +742,8 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
     state.pushConfigured = !!results[5].pushConfigured;
     state.site = results[6] && !results[6].__error ? results[6] : null;
     state.siteError = results[6] && results[6].__error ? results[6].__error : '';
+    state.feedback = results[7] && !results[7].__error ? (results[7].feedback || []) : [];
+    state.feedbackError = results[7] && results[7].__error ? results[7].__error : '';
     if (!state.meta.manifestUrl) state.meta.manifestUrl = results[2].manifestUrl || '';
     renderAll();
   }
@@ -750,6 +770,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
     renderCodeHistory();
     renderUpdate();
     renderAiLogs();
+    renderFeedback();
     renderCodeRecords();
     renderSite();
   }
@@ -1241,6 +1262,94 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
     }
   }
 
+  /* ---------------- 意见反馈 ---------------- */
+  var FEEDBACK_KIND_LABELS = {
+    bug: '问题反馈',
+    idea: '功能建议',
+    other: '其他'
+  };
+
+  function renderFeedback() {
+    var box = $('feedbackList');
+    if (!box) return;
+    if (state.feedbackError) {
+      var msg = state.feedbackError;
+      if (/接口不存在|404/.test(msg)) {
+        msg = '后台服务还没更新到支持意见反馈的版本，请先把最新的 azika-api.zip 上传到阿里云 FC。';
+      }
+      box.innerHTML = '<div class="empty">' + esc(msg) + '</div>';
+      return;
+    }
+    var list = state.feedback || [];
+    if (!list.length) {
+      box.innerHTML = '<div class="empty">还没有收到反馈</div>';
+      return;
+    }
+    box.innerHTML = list.map(function (f) {
+      var kindLabel = FEEDBACK_KIND_LABELS[f.kind] || '其他';
+      var kindClass = f.kind === 'bug' ? 'red' : (f.kind === 'idea' ? 'gold' : 'gray');
+      var status = f.status === 'done'
+        ? '<span class="badge green">已处理</span>'
+        : '<span class="badge gold">新反馈</span>';
+      var who = f.phone ? f.phone : (f.userId ? ('#' + f.userId) : '未登录用户');
+      var contactBadge = f.contact
+        ? ' <span class="badge gray">联系：' + esc(f.contact) + '</span>'
+        : '';
+      var ver = (f.versionName || '') + (f.versionCode ? ('（' + f.versionCode + '）') : '');
+      var meta = fmtTime(f.createdAt) + ' · #' + f.id;
+      if (ver) meta += ' · 版本 ' + ver;
+      if (f.device) meta += ' · ' + f.device;
+      return '<div class="log-item" style="align-items:flex-start">' +
+        '<div class="log-main">' +
+          '<div class="log-title">' + status + ' <span class="badge ' + kindClass + '">' + esc(kindLabel) + '</span> · ' + esc(who) + contactBadge + '</div>' +
+          '<div class="log-meta">' + esc(meta) + '</div>' +
+          '<div style="margin-top:8px;white-space:pre-wrap;word-break:break-word;line-height:1.7;font-size:13px">' + esc(f.content) + '</div>' +
+        '</div>' +
+        '<div class="actions" style="flex-direction:column;flex-shrink:0">' +
+          (f.status === 'done'
+            ? '<button class="btn small ghost" data-fb-act="new" data-id="' + esc(f.id) + '">恢复未处理</button>'
+            : '<button class="btn small" data-fb-act="done" data-id="' + esc(f.id) + '">标记已处理</button>') +
+          '<button class="btn small ghost" data-fb-act="delete" data-id="' + esc(f.id) + '" style="margin-top:6px">删除</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  async function reloadFeedback(showToast) {
+    try {
+      var res = await api('/api/admin/feedback');
+      state.feedback = res.feedback || [];
+      state.feedbackError = '';
+      renderFeedback();
+      if (showToast) toast('意见反馈已刷新');
+    } catch (e) {
+      if (e.status === 401 || e.status === 403) { logout(); return; }
+      state.feedback = [];
+      state.feedbackError = (e && e.message) || '加载失败';
+      renderFeedback();
+      if (showToast) toast(state.feedbackError);
+    }
+  }
+
+  async function onFeedbackAction(ev) {
+    var btn = ev.target.closest('button[data-fb-act]');
+    if (!btn) return;
+    var action = btn.getAttribute('data-fb-act');
+    var id = parseInt(btn.getAttribute('data-id'), 10);
+    if (!id) return;
+    if (action === 'delete' && !window.confirm('确定删除这条意见反馈吗？删除后无法恢复。')) return;
+    btn.disabled = true;
+    try {
+      var res = await api('/api/admin/feedback-update', { method: 'POST', body: { id: id, action: action } });
+      toast(res.message || '已更新');
+      await reloadFeedback(false);
+    } catch (e) {
+      btn.disabled = false;
+      if (e.status === 401 || e.status === 403) { logout(); return; }
+      toast(e.message);
+    }
+  }
+
   /* ---------------- 充值码记录 ---------------- */
   function codeTargetLabel(kind, targetId) {
     if (kind === 'P') {
@@ -1341,6 +1450,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
       el.classList.toggle('hidden', el.id !== 'tab-' + name);
     });
     if (name === 'site') reloadSite(false);
+    if (name === 'feedback') reloadFeedback(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -1387,6 +1497,8 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
   $('saveUpdateBtn').addEventListener('click', saveUpdate);
   $('reloadUpdateBtn').addEventListener('click', reloadUpdate);
   $('aiLogsReload').addEventListener('click', reloadAiLogs);
+  $('feedbackReload').addEventListener('click', function () { reloadFeedback(true); });
+  $('feedbackList').addEventListener('click', onFeedbackAction);
   $('codesReload').addEventListener('click', reloadCodes);
   $('siteReload').addEventListener('click', function () { reloadSite(true); });
 
