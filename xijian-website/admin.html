@@ -813,6 +813,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
         '<button class="btn small ghost" data-act="reset" data-phone="' + esc(u.phone) + '">重置密码</button>' +
         '<button class="btn small ' + (u.disabled ? 'ghost' : 'danger') + '" data-act="toggle" data-phone="' + esc(u.phone) + '" data-disabled="' + (u.disabled ? '1' : '0') + '">' + (u.disabled ? '恢复账号' : '禁用账号') + '</button>' +
         '<button class="btn small ghost" data-act="copy" data-phone="' + esc(u.phone) + '">复制手机号</button>' +
+        '<button class="btn small ghost" data-act="delete" data-phone="' + esc(u.phone) + '">删除账号</button>' +
         '</div></div>';
     }).join('');
   }
@@ -835,6 +836,18 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 60px; }
       try {
         var sres = await api('/api/admin/user-status', { method: 'POST', body: { phone: phone, disabled: turnOff } });
         toast(sres.message || (turnOff ? '已禁用' : '已恢复'));
+        reloadUsers();
+      } catch (e) {
+        if (e.status === 401 || e.status === 403) { logout(); return; }
+        toast(e.message);
+      }
+      return;
+    }
+    if (act === 'delete') {
+      if (!window.confirm('确定彻底删除账号 ' + phone + ' 吗？\n会同时删除该账号的积分、AI 调用记录、订单等数据，且无法恢复。')) return;
+      try {
+        var dres = await api('/api/admin/user-delete', { method: 'POST', body: { phone: phone } });
+        toast(dres.message || '已删除该账号');
         reloadUsers();
       } catch (e) {
         if (e.status === 401 || e.status === 403) { logout(); return; }
