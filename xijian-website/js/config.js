@@ -6,5 +6,5 @@ window.XIJIAN_CONFIG = {
   size: "35.2 MB",
   minAndroid: "Android 8.0（API 26）及以上",
   downloadUrl: "https://wuyu-update-2026.oss-cn-hangzhou.aliyuncs.com/update/Xijian-1.0.18-debug.bin",
-  sha256: "844daabf1eefe0cb8b487160c163df1a6018da2ad41b61e07946b07bb0ba9b05"
+  sha256: "6fcd7c3b3d0b8a9ceafc5ef5db21fe4c083345a9ad83cd6753286ee6eadeea55"
 };
